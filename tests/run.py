@@ -115,6 +115,7 @@ def main() -> int:
                 ("updating from an older PeakCut: everything is still there", ["tests/test_upgrade.py"]),
                 ("the app icon and the updated message", ["tests/test_app_icon.py"]),
                 ("no working AI key, no clipping", ["tests/test_need_key.py"]),
+                ("models on this machine that think first; downloads retry a locked file", ["tests/test_local_models.py"]),
                 ("clip timestamps stay in order before ffmpeg runs", ["tests/test_clip_timestamps.py"])]
         for name, args in runs:
             print(f"\n=== {name} ===", flush=True)
