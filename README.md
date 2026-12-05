@@ -3,11 +3,41 @@
 Turn long videos and live streams into captioned vertical clips, ready to post. Free and open source: run it on
 your own computer or server, with your own AI key.
 
-Don't want to run it yourself? Use the hosted version at [peakcut.haziqqasmi.com](https://peakcut.haziqqasmi.com).
+> **Want the full PeakCut, with nothing to install?** Use it at **[peakcut.live](https://peakcut.live)**. It runs in
+> your browser, the AI is included, live streams are recorded on PeakCut's servers, and new features arrive there
+> first. [Start a free trial →](https://peakcut.live)
 
 Paste a YouTube, Twitch or Kick link (or upload a file) and PeakCut finds the moments worth clipping, cuts them to
 9:16, adds word-by-word captions and a hook, and can post them to your connected accounts. It can also record a
 creator's live stream and clip the highlights while the stream is still running.
+
+## This repository or peakcut.live
+
+This repository is the free, open-source PeakCut: you run it yourself and bring your own AI key. The web version at
+[peakcut.live](https://peakcut.live) is the same idea with much more done for you.
+
+| | Open source (this repository) | [peakcut.live](https://peakcut.live) |
+|---|---|---|
+| Price | Free | Free trial, then a monthly plan |
+| Setup | Python, ffmpeg and a terminal | None: sign in and paste a link |
+| AI | Your own key from an AI service | Included |
+| Live recording | Only while your computer is on | On PeakCut's servers: your computer can be off |
+| Posting to YouTube and TikTok | Make your own Google and TikTok developer apps first | Connect your account in one click |
+| YouTube links YouTube blocks | Download the video and upload it | Extra routes that get the video for you |
+| Newest features | Added here later, and not all of them | First, like the "follow the speaker" layout |
+| Updates | Update now in the dashboard | Always the latest version |
+
+Found PeakCut through GitHub and just want clips? [peakcut.live](https://peakcut.live) is the quickest way.
+
+### The only official PeakCut websites
+
+PeakCut is made by [Haziq Qasmi](https://haziqqasmi.com). The only official PeakCut websites are:
+
+- **[peakcut.live](https://peakcut.live)**, the main site
+- **[peakcut.haziqqasmi.com](https://peakcut.haziqqasmi.com)**, the older address, still in use
+
+Any other site, app or download using the PeakCut name is not ours. Don't sign in, pay or download anything there.
+Get the open-source version only from this repository: forks and copies linked elsewhere have not been checked by us.
 
 ## What it does
 
