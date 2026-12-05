@@ -65,8 +65,8 @@ Dialogue: 0,0:00:00.20,0:00:01.20,Default,,0,0,0,,ASS filter regression test
 
     result = render._render_in(
         work, source, output, "clip01",
-        0.0, 1.5, "crop", config.OUT_H,
-        ass, meta={}
+        0.0, 1.5, "crop", config.OUT_H, ass,
+        look={}, cam=None, crop="", face=None, info={"emoji": []}, extras={}, meta={},
     )
 
     rendered = output / result["file"]
