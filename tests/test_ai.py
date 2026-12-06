@@ -176,6 +176,28 @@ refused_setting = explained('HTTP 400 {"type":"error","error":{"type":"invalid_r
 check("a refused request setting is not reported as a retired or unknown model",
       "retired" not in refused_setting and "doesn't know" not in refused_setting, refused_setting)
 check("quota is still quota", "limit" in explained('HTTP 429 {"error": {"status": "RESOURCE_EXHAUSTED"}}'))
+# ---- see(): an empty answer means "it did not look", not a crash on an index
+EMPTY = {"gemini": {"candidates": []}, "openai": {"choices": []}}
+
+
+def fake_empty_post(url, json=None, headers=None, timeout=None):
+    if url.endswith(":generateContent"):
+        return Reply(200, {**EMPTY["gemini"], "usageMetadata": {"promptTokenCount": 5, "totalTokenCount": 5}})
+    if url.endswith("/chat/completions"):
+        return Reply(200, {**EMPTY["openai"], "usage": {"prompt_tokens": 5, "completion_tokens": 0}})
+    return Reply(404, {})
+
+
+# ---- one picture: an empty answer means "it did not look", still without a crash
+# (main now raises ai.Unreadable from _gemini/_openai for empty answers, so the
+# ai.call checks for those live there; what remains of this PR is see() only.)
+ai.save("gemini", "model-a", "", "test-key-123456")
+ai.httpx.post = fake_empty_post
+EMPTY["gemini"] = {"candidates": []}
+check("see: a gemini answer with no candidates is empty, not a crash", ai.see("look", b"jpeg")[0] == "")
+ai.save("groq", "llama-3.3-70b-versatile", "", "test-key-123456")
+EMPTY["openai"] = {"choices": []}
+check("see: an openai answer with no choices is empty, not a crash", ai.see("look", b"jpeg")[0] == "")
 ai.httpx.get, ai.httpx.post = real_get, real_post_fn
 
 # ---- Ollama's slots: a live call waits for one only while there is time for the answer; ordinary videos never wait
