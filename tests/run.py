@@ -100,6 +100,7 @@ def main() -> int:
                 ("clip anyway when nothing was found", ["tests/test_clip_anyway.py"]),
                 ("yt-dlp errors in plain words", ["tests/test_friendly_errors.py"]),
                 ("live clips keep their footage while waiting", ["tests/test_live_buffer.py"]),
+                ("buffered quality review of live recordings", ["tests/test_live_review.py"]),
                 ("the recorder service runs ffmpeg apart from the app", ["tests/test_recorder.py"]),
                 ("a live recording carries on through an app restart", ["tests/test_recorder_restart.py"]),
                 ("live recording without the recorder: drop, reconnect, end", ["tests/test_recorder_local.py"]),
