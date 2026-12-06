@@ -510,16 +510,11 @@ class Session:
                 self.listed.update(r[0] for r in rows if len(r) > 2)
                 self.csv_seen[i] = len(rows)
             keep_from = self._keep_from()
-            old = 0
-            while old < len(self.segments) and self.segments[old][2] < keep_from:
-                old += 1
-            stuck = []
-            for piece in self.segments[:old]:
-                try:
-                    piece[0].unlink(missing_ok=True)
-                except OSError:      # Windows: still being read. It stays listed and goes on a later pass.
-                    stuck.append(piece)
-            self.segments[:old] = stuck
+            if self.settings.get("live_review"):
+                self._trim_reviewed(keep_from)
+            else:
+                while self.segments and self.segments[0][2] < keep_from:
+                    self.segments.pop(0)[0].unlink(missing_ok=True)
             if time.time() - self.swept > 60:
                 # A recording that is stopped in the middle of a piece leaves that piece behind with no line
                 # in ffmpeg's list: no clip is ever cut from it, and it would sit in the buffer for ever. Every
@@ -532,6 +527,20 @@ class Session:
                             p.unlink(missing_ok=True)
                     except OSError:          # already gone: a finished recording clears the buffer
                         pass
+
+    def _trim_reviewed(self, keep_from):
+        """Trim the buffer while the buffered review is on: a piece it is still reading is left for later.
+        Called under the lock."""
+        old = 0
+        while old < len(self.segments) and self.segments[old][2] < keep_from:
+            old += 1
+        stuck = []
+        for piece in self.segments[:old]:
+            try:
+                piece[0].unlink(missing_ok=True)
+            except OSError:      # Windows: still being read. It stays listed and goes on a later pass.
+                stuck.append(piece)
+        self.segments[:old] = stuck
 
     GAP_MAX = 120             # a jump on the stream's own clock bigger than this is the clock jumping, not pieces lost
 

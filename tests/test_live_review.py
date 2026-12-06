@@ -236,11 +236,10 @@ with ctx.as_user(auth.local_user().id):
     s._review_step()
     check("the last batch waits for all the speech to be written", not asked)
 
-    s = session(buffer_min=1)
+    s = session(buffer_min=1, max_len=60)
     old = temp / "locked.ts"
     old.write_bytes(b"x")
-    s.settings["live_review"] = False
-    s.segments, s.seg_clock = [(old, 0.0, 6.0)], 500.0
+    s.segments, s.seg_clock, s.review_end = [(old, 0.0, 6.0)], 900.0, 900.0
     real_unlink = Path.unlink
 
     def locked(self, *a, **k):
@@ -253,11 +252,21 @@ with ctx.as_user(auth.local_user().id):
     check("a piece being read is kept for a later pass", len(s.segments) == 1 and old.exists())
     other = temp / "free.ts"
     other.write_bytes(b"x")
-    s.segments, s.seg_clock = [(old, 0.0, 6.0), (other, 6.0, 12.0)], 500.0
+    s.segments, s.seg_clock = [(old, 0.0, 6.0), (other, 6.0, 12.0)], 900.0
     Path.unlink = locked
     s._scan_segments()
     Path.unlink = real_unlink
     check("and it does not stop the others being trimmed", [p[0] for p in s.segments] == [old] and not other.exists())
+    s.settings["live_review"] = False
+    s.segments = [(old, 0.0, 6.0)]
+    Path.unlink = locked
+    try:
+        s._scan_segments()
+        raised = False
+    except PermissionError:
+        raised = True
+    Path.unlink = real_unlink
+    check("with the review off, trimming behaves exactly as before", raised and not s.segments)
 
     s, calls, made = counted([ai.Busy("busy")] * 3)
     drawn = []
